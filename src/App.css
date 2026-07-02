@@ -1,38 +1,409 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap');
+
+/* ──────────────────────────────────────
+   CSS Variables & Reset
+────────────────────────────────────── */
+:root {
+  --bg-dark: #0a0a1a;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --border-glow: rgba(255, 200, 50, 0.3);
+  --gold: #f5c518;
+  --gold-light: #ffe066;
+  --purple: #7c3aed;
+  --purple-light: #a78bfa;
+  --text-primary: #f0f0f8;
+  --text-muted: #9090aa;
+  --radius: 24px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
   min-height: 100vh;
+}
+
+/* ──────────────────────────────────────
+   App Wrapper & Background Blobs
+────────────────────────────────────── */
+.app-wrapper {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px 80px;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: blobFloat 10s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #7c3aed, #4f46e5);
+  top: -150px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #f5c518, #ef4444);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: 3s;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #06b6d4, #3b82f6);
+  top: 50%;
+  left: 60%;
+  animation-delay: 6s;
+}
+
+@keyframes blobFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 40px) scale(1.1); }
+}
+
+/* ──────────────────────────────────────
+   Content Center
+────────────────────────────────────── */
+.content-center {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 32px;
+}
+
+/* ──────────────────────────────────────
+   App Title
+────────────────────────────────────── */
+.app-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.app-title span {
+  background: linear-gradient(135deg, var(--gold), var(--purple-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: -24px;
+}
+
+/* ──────────────────────────────────────
+   Product Card
+────────────────────────────────────── */
+.product-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--radius) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.1),
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(124, 58, 237, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.25),
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 100px rgba(124, 58, 237, 0.25);
+}
+
+.card-top-bar {
+  padding: 16px 20px 0;
+}
+
+.top-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+
+/* ──────────────────────────────────────
+   Product Image
+────────────────────────────────────── */
+.product-image-wrapper {
+  position: relative;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 24px 24px 0;
 }
 
-.App-link {
-  color: #61dafb;
+.product-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.product-card:hover .product-img {
+  transform: scale(1.03);
+}
+
+.img-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(245, 197, 24, 0.4), transparent 70%);
+  filter: blur(20px);
+  z-index: 0;
+}
+
+/* ──────────────────────────────────────
+   Card Body
+────────────────────────────────────── */
+.card-body-custom {
+  padding: 28px 28px 32px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ──────────────────────────────────────
+   Product Name
+────────────────────────────────────── */
+.product-name .badge-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.product-name h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/* ──────────────────────────────────────
+   Product Price
+────────────────────────────────────── */
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.price-tag {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.price-badge {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+}
+
+/* ──────────────────────────────────────
+   Product Description
+────────────────────────────────────── */
+.product-description {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+.desc-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--purple-light);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.product-description p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ──────────────────────────────────────
+   Card Action Buttons
+────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-buy {
+  flex: 1;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: linear-gradient(135deg, var(--gold), #e09c00) !important;
+  color: #1a1a1a !important;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.btn-buy:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(245, 197, 24, 0.4) !important;
+}
+
+.btn-wish {
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  padding: 12px 20px !important;
+  border-radius: 12px !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  transition: transform 0.2s, background 0.2s !important;
+}
+
+.btn-wish:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ──────────────────────────────────────
+   Greeting Section
+────────────────────────────────────── */
+.greeting-section {
+  width: 100%;
+}
+
+.greeting-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: fadeSlideUp 0.6s ease both;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.greeting-card--anon {
+  flex-direction: column;
+  text-align: center;
+  padding: 40px 28px;
+}
+
+.greeting-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 20px rgba(245, 197, 24, 0.4);
+  flex-shrink: 0;
+  animation: spinIn 0.6s ease both;
+}
+
+.greeting-text h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.greeting-text p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.name-highlight {
+  background: linear-gradient(135deg, var(--gold), var(--purple-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.wave {
+  font-size: 2rem;
+  display: inline-block;
+  animation: wave 1.5s ease-in-out 0.3s 3;
+  transform-origin: 70% 70%;
+}
+
+/* ──────────────────────────────────────
+   Animations
+────────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinIn {
+  from { opacity: 0; transform: scale(0.5) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes wave {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-8deg); }
+  30%  { transform: rotate(14deg); }
+  40%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(10deg); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
 }
